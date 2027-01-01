@@ -23,12 +23,19 @@
         <module>ebank-service</module>
         <module>discovery-service</module>
         <module>gateway-service</module>
+        <module>config-service</module>
+        <module>credit-service</module>
+        <module>data-analytics-service</module>
+        <module>statement-service</module>
+        <module>ai-agent</module>
+        <module>frontend</module>
     </modules>
 
     <properties>
         <java.version>21</java.version>
         <spring-cloud.version>2026.0.0</spring-cloud.version>
         <springdoc.version>3.2.1</springdoc.version>
+        <spring-ai.version>2.0.2</spring-ai.version>
     </properties>
 
     <dependencyManagement>
@@ -37,6 +44,13 @@
                 <groupId>org.springframework.cloud</groupId>
                 <artifactId>spring-cloud-dependencies</artifactId>
                 <version>${spring-cloud.version}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+            <dependency>
+                <groupId>org.springframework.ai</groupId>
+                <artifactId>spring-ai-bom</artifactId>
+                <version>${spring-ai.version}</version>
                 <type>pom</type>
                 <scope>import</scope>
             </dependency>

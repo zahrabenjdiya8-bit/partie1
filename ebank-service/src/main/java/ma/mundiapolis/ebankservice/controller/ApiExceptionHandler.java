@@ -1,6 +1,7 @@
 package ma.mundiapolis.ebankservice.controller;
 
 import ma.mundiapolis.ebankservice.service.BankAccountNotFoundException;
+import ma.mundiapolis.ebankservice.service.InsufficientBalanceException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ProblemDetail;
 import org.springframework.web.bind.MethodArgumentNotValidException;
@@ -13,6 +14,11 @@ public class ApiExceptionHandler {
     @ExceptionHandler(BankAccountNotFoundException.class)
     ProblemDetail handleNotFound(BankAccountNotFoundException exception) {
         return ProblemDetail.forStatusAndDetail(HttpStatus.NOT_FOUND, exception.getMessage());
+    }
+
+    @ExceptionHandler(InsufficientBalanceException.class)
+    ProblemDetail handleInsufficientBalance(InsufficientBalanceException exception) {
+        return ProblemDetail.forStatusAndDetail(HttpStatus.CONFLICT, exception.getMessage());
     }
 
     @ExceptionHandler(MethodArgumentNotValidException.class)

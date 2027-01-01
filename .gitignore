@@ -31,3 +31,15 @@ build/
 
 ### VS Code ###
 .vscode/
+
+### Secrets locaux (clés API) ###
+secrets.properties
+
+### Front Angular ###
+node_modules/
+frontend/dist/
+frontend/node/
+frontend/.angular/
+
+### Journaux des scripts de lancement ###
+/logs/

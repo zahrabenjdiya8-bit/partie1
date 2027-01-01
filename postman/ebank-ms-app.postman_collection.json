@@ -1,29 +1,222 @@
 {
   "info": {
-    "name": "EBank Microservices - Partie 1",
-    "description": "Appels directs aux deux backends et appels via la gateway.",
+    "name": "EBank Microservices",
+    "description": "Exécuter d'abord une requête du dossier Connexion : le jeton est ensuite joint à tous les appels.",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "variable": [
-    { "key": "gatewayUrl", "value": "http://localhost:8888" },
-    { "key": "customerUrl", "value": "http://localhost:8056" },
-    { "key": "ebankUrl", "value": "http://localhost:8057" },
-    { "key": "customerId", "value": "1" },
-    { "key": "accountId", "value": "REMPLACER_PAR_UN_ID_RETOURNE" }
+    {
+      "key": "gatewayUrl",
+      "value": "http://localhost:8888"
+    },
+    {
+      "key": "customerUrl",
+      "value": "http://localhost:8056"
+    },
+    {
+      "key": "ebankUrl",
+      "value": "http://localhost:8057"
+    },
+    {
+      "key": "customerId",
+      "value": "1"
+    },
+    {
+      "key": "accountId",
+      "value": "REMPLACER_PAR_UN_ID_RETOURNE"
+    },
+    {
+      "key": "token",
+      "value": ""
+    },
+    {
+      "key": "tokenUrl",
+      "value": "http://localhost:8180/realms/ebank/protocol/openid-connect/token"
+    },
+    {
+      "key": "reference",
+      "value": "REMPLACER_PAR_UNE_REFERENCE"
+    },
+    {
+      "key": "month",
+      "value": "2026-11"
+    }
   ],
   "item": [
     {
+      "name": "Connexion",
+      "item": [
+        {
+          "name": "Se connecter : mohamed",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.collectionVariables.set('token', pm.response.json().access_token);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "grant_type",
+                  "value": "password"
+                },
+                {
+                  "key": "client_id",
+                  "value": "ebank-cli"
+                },
+                {
+                  "key": "username",
+                  "value": "mohamed"
+                },
+                {
+                  "key": "password",
+                  "value": "demo"
+                }
+              ]
+            },
+            "url": "{{tokenUrl}}"
+          }
+        },
+        {
+          "name": "Se connecter : imane",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.collectionVariables.set('token', pm.response.json().access_token);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "grant_type",
+                  "value": "password"
+                },
+                {
+                  "key": "client_id",
+                  "value": "ebank-cli"
+                },
+                {
+                  "key": "username",
+                  "value": "imane"
+                },
+                {
+                  "key": "password",
+                  "value": "demo"
+                }
+              ]
+            },
+            "url": "{{tokenUrl}}"
+          }
+        },
+        {
+          "name": "Se connecter : conseiller",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.collectionVariables.set('token', pm.response.json().access_token);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "grant_type",
+                  "value": "password"
+                },
+                {
+                  "key": "client_id",
+                  "value": "ebank-cli"
+                },
+                {
+                  "key": "username",
+                  "value": "conseiller"
+                },
+                {
+                  "key": "password",
+                  "value": "demo"
+                }
+              ]
+            },
+            "url": "{{tokenUrl}}"
+          }
+        }
+      ]
+    },
+    {
       "name": "Customer-Service",
       "item": [
-        { "name": "Lister les clients (direct)", "request": { "method": "GET", "url": "{{customerUrl}}/api/customers" } },
-        { "name": "Client par ID (gateway)", "request": { "method": "GET", "url": "{{gatewayUrl}}/api/customers/{{customerId}}" } },
-        { "name": "Client et comptes via OpenFeign (gateway)", "request": { "method": "GET", "url": "{{gatewayUrl}}/api/customers/{{customerId}}/overview" } },
+        {
+          "name": "Lister les clients (direct)",
+          "request": {
+            "method": "GET",
+            "url": "{{customerUrl}}/api/customers"
+          }
+        },
+        {
+          "name": "Client par ID (gateway)",
+          "request": {
+            "method": "GET",
+            "url": "{{gatewayUrl}}/api/customers/{{customerId}}"
+          }
+        },
+        {
+          "name": "Client et comptes via OpenFeign (gateway)",
+          "request": {
+            "method": "GET",
+            "url": "{{gatewayUrl}}/api/customers/{{customerId}}/overview"
+          }
+        },
         {
           "name": "Créer un client",
           "request": {
             "method": "POST",
-            "header": [{ "key": "Content-Type", "value": "application/json" }],
-            "body": { "mode": "raw", "raw": "{\n  \"name\": \"Salma\",\n  \"email\": \"salma@example.com\"\n}", "options": { "raw": { "language": "json" } } },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Salma\",\n  \"email\": \"salma@example.com\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
             "url": "{{customerUrl}}/api/customers"
           }
         }
@@ -32,19 +225,197 @@
     {
       "name": "EBank-Service",
       "item": [
-        { "name": "Lister les comptes (gateway)", "request": { "method": "GET", "url": "{{gatewayUrl}}/api/accounts" } },
-        { "name": "Compte par ID (direct)", "request": { "method": "GET", "url": "{{ebankUrl}}/api/accounts/{{accountId}}" } },
-        { "name": "Comptes d’un client (direct)", "request": { "method": "GET", "url": "{{ebankUrl}}/api/accounts/customer/{{customerId}}" } },
+        {
+          "name": "Lister les comptes (gateway)",
+          "request": {
+            "method": "GET",
+            "url": "{{gatewayUrl}}/api/accounts"
+          }
+        },
+        {
+          "name": "Compte par ID (direct)",
+          "request": {
+            "method": "GET",
+            "url": "{{ebankUrl}}/api/accounts/{{accountId}}"
+          }
+        },
+        {
+          "name": "Comptes d’un client (direct)",
+          "request": {
+            "method": "GET",
+            "url": "{{ebankUrl}}/api/accounts/customer/{{customerId}}"
+          }
+        },
         {
           "name": "Créer un compte",
           "request": {
             "method": "POST",
-            "header": [{ "key": "Content-Type", "value": "application/json" }],
-            "body": { "mode": "raw", "raw": "{\n  \"customerId\": 1,\n  \"type\": \"CURRENT\",\n  \"balance\": 12500.00\n}", "options": { "raw": { "language": "json" } } },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"customerId\": 1,\n  \"type\": \"CURRENT\",\n  \"balance\": 12500.00\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
             "url": "{{ebankUrl}}/api/accounts"
           }
         }
       ]
+    },
+    {
+      "name": "Crédits",
+      "item": [
+        {
+          "name": "Déposer une demande (client)",
+          "request": {
+            "method": "POST",
+            "url": "{{gatewayUrl}}/api/credits",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"amount\": 50000,\n  \"durationMonths\": 24\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Mes demandes (client)",
+          "request": {
+            "method": "GET",
+            "url": "{{gatewayUrl}}/api/credits/mine"
+          }
+        },
+        {
+          "name": "Une demande (403 pour un autre client)",
+          "request": {
+            "method": "GET",
+            "url": "{{gatewayUrl}}/api/credits/{{reference}}"
+          }
+        },
+        {
+          "name": "Toutes les demandes (conseiller)",
+          "request": {
+            "method": "GET",
+            "url": "{{gatewayUrl}}/api/credits"
+          }
+        },
+        {
+          "name": "Décider (conseiller)",
+          "request": {
+            "method": "POST",
+            "url": "{{gatewayUrl}}/api/credits/{{reference}}/decision",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"decision\": \"ACCEPTEE\",\n  \"reason\": \"Dossier solide\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Tableau de bord (conseiller)",
+          "request": {
+            "method": "GET",
+            "url": "{{gatewayUrl}}/api/credits/dashboard"
+          }
+        },
+        {
+          "name": "Code d'association Telegram (client)",
+          "request": {
+            "method": "POST",
+            "url": "{{gatewayUrl}}/api/credits/telegram/code"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Opérations et statistiques",
+      "item": [
+        {
+          "name": "Enregistrer une opération (conseiller)",
+          "request": {
+            "method": "POST",
+            "url": "{{gatewayUrl}}/api/accounts/{{accountId}}/operations",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"type\": \"DEBIT\",\n  \"amount\": 120.5,\n  \"label\": \"Courses\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Statistiques par jour (conseiller)",
+          "request": {
+            "method": "GET",
+            "url": "{{gatewayUrl}}/api/analytics/operations?granularity=DAY"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Relevés",
+      "item": [
+        {
+          "name": "Lancer le job (conseiller)",
+          "request": {
+            "method": "POST",
+            "url": "{{gatewayUrl}}/api/statements/generate?month={{month}}"
+          }
+        },
+        {
+          "name": "Mes relevés (client)",
+          "request": {
+            "method": "GET",
+            "url": "{{gatewayUrl}}/api/statements/mine"
+          }
+        }
+      ]
     }
-  ]
+  ],
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{token}}",
+        "type": "string"
+      }
+    ]
+  }
 }
